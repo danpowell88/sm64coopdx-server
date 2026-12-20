@@ -20,5 +20,5 @@ sed -i '/^enable-mod:/d' "$C"
 set --
 for m in $(printf '%s' "$MODS" | tr ',' ' ') pyrolan-gamewatch.lua; do set -- "$@" --enable-mod "$m"; done
 # shellcheck disable=SC2086  # EXTRA_ARGS is word-split on purpose
-exec ./sm64coopdx --headless --server "$PORT" --savepath "$D" --configfile "$C" --skip-update-check --no-discord \
+exec ./sm64coopdx --headless --server "$PORT" --savepath "$D" --skip-update-check --no-discord \
   --hide-loading-screen --skip-intro --playercount "$PLAYERS" --disable-mods "$@" $EXTRA_ARGS
