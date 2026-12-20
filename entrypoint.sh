@@ -15,7 +15,7 @@ setkey() { # key value: replace or append
 setkey vsync false; setkey framerate_mode 1; setkey frame_limit 30
 setkey coop_player_name "$HOST_NAME"; setkey amount_of_players "$PLAYERS"; setkey coop_host_port "$PORT"
 # CONFIG: extra "key value" lines (newline or ';' separated), e.g. "coop_player_interaction 2;coop_stay_in_level_after_star 1"
-printf '%s\n' "$CONFIG" | tr ';' '\n' | while read -r k v; do [ -n "$k" ] && setkey "$k" "$v"; done
+printf '%s\n' "$CONFIG" | tr ';' '\n' | while read -r k v; do if [ -n "$k" ]; then setkey "$k" "$v"; fi; done
 sed -i '/^enable-mod:/d' "$C"
 set --
 for m in $(printf '%s' "$MODS" | tr ',' ' ') pyrolan-gamewatch.lua; do set -- "$@" --enable-mod "$m"; done
